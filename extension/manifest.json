@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Scam Detector",
+  "version": "1.0",
+  "description": "Checks a message for scam or phishing signals.",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["http://localhost:8000/*"]
+}
