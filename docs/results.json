@@ -1,0 +1,224 @@
+{
+  "data_dev": {
+    "Midterm model": {
+      "real scams caught": 0.34786399302528337,
+      "real safe flagged": 0.0921409214092141,
+      "modern scams caught": 0.3554054054054054,
+      "modern safe flagged": 0.26666666666666666
+    },
+    "New, real data only": {
+      "real scams caught": 0.960767218831735,
+      "real safe flagged": 0.04607046070460705,
+      "modern scams caught": 0.7797297297297298,
+      "modern safe flagged": 0.6560975609756098
+    },
+    "New, real + modern": {
+      "real scams caught": 0.9241499564080209,
+      "real safe flagged": 0.044715447154471545,
+      "modern scams caught": 0.9405405405405406,
+      "modern safe flagged": 0.04065040650406504
+    }
+  },
+  "scratch": {
+    "agreement": 0.9990592662276576,
+    "max_diff": 0.03598225828306978,
+    "first_loss": 0.6931471805579452,
+    "last_loss": 0.2474922304948374
+  },
+  "models_dev": {
+    "Naive Bayes": {
+      "F1 real": 0.9326837909654562,
+      "F1 modern": 0.8833445718138908,
+      "AP all": 0.9733081510010857,
+      "modern safe flagged": 0.07154471544715447
+    },
+    "Random Forest": {
+      "F1 real": 0.9167779261237206,
+      "F1 modern": 0.8896232650363516,
+      "AP all": 0.9679679622236897,
+      "modern safe flagged": 0.07479674796747968
+    },
+    "Logistic Regression": {
+      "F1 real": 0.9372236958443855,
+      "F1 modern": 0.9361129791526563,
+      "AP all": 0.9831243314307092,
+      "modern safe flagged": 0.04065040650406504
+    },
+    "Linear SVM": {
+      "F1 real": 0.941747572815534,
+      "F1 modern": 0.9456010745466756,
+      "AP all": 0.9837898769215935,
+      "modern safe flagged": 0.034959349593495934
+    },
+    "Neural net (SVD + MLP)": {
+      "F1 real": 0.9360951961216395,
+      "F1 modern": 0.9406207827260459,
+      "AP all": 0.9831272515781162,
+      "modern safe flagged": 0.03577235772357724
+    }
+  },
+  "ablation_dev": {
+    "single words": {
+      "F1 real": 0.9230769230769231,
+      "F1 modern": 0.899400399733511
+    },
+    "words + pairs, stop words removed": {
+      "F1 real": 0.9342163355408388,
+      "F1 modern": 0.9212283044058746
+    },
+    "words + pairs (final)": {
+      "F1 real": 0.9372236958443855,
+      "F1 modern": 0.9361129791526563
+    }
+  },
+  "blend_dev": {
+    "0% rules": {
+      "F1": 0.9367831421712457,
+      "AP": 0.9831243314307092
+    },
+    "10% rules": {
+      "F1": 0.9381054897739505,
+      "AP": 0.9821410927303895
+    },
+    "20% rules": {
+      "F1": 0.9330430048992924,
+      "AP": 0.9805949702319423
+    },
+    "30% rules": {
+      "F1": 0.9218836565096953,
+      "AP": 0.9789809950686175
+    },
+    "50% rules": {
+      "F1": 0.4105793450881612,
+      "AP": 0.9760336379678133
+    }
+  },
+  "test": {
+    "midterm, real": {
+      "F1": 0.47274813539873783,
+      "precision": 0.6901172529313233,
+      "recall": 0.35951134380453753,
+      "safe flagged": 0.08378378378378379,
+      "spam flagged": 0.5125,
+      "F1 low": 0.4441826909907689,
+      "F1 high": 0.5037557102140114
+    },
+    "final, real": {
+      "F1": 0.94133215703573,
+      "precision": 0.951828724353256,
+      "recall": 0.931064572425829,
+      "safe flagged": 0.03918918918918919,
+      "spam flagged": 0.10416666666666667,
+      "F1 low": 0.9316376450538723,
+      "F1 high": 0.9516954958309066
+    },
+    "midterm, modern": {
+      "F1": 0.3526208304969367,
+      "precision": 0.3557692307692308,
+      "recall": 0.349527665317139,
+      "safe flagged": 0.27154471544715447,
+      "spam flagged": 0.6164383561643836,
+      "F1 low": 0.32221870604782,
+      "F1 high": 0.38545294818234443
+    },
+    "final, modern": {
+      "F1": 0.9421157684630739,
+      "precision": 0.9291338582677166,
+      "recall": 0.9554655870445344,
+      "safe flagged": 0.04227642276422764,
+      "spam flagged": 0.0091324200913242,
+      "F1 low": 0.9299247973561977,
+      "F1 high": 0.9531843017129946
+    }
+  },
+  "confusion_real": [
+    [
+      926,
+      54
+    ],
+    [
+      79,
+      1067
+    ]
+  ],
+  "ap_real_final": 0.9855282528728971,
+  "ap_real_midterm": 0.6798096239005704,
+  "by_family": {
+    "romance_wrong_number": {
+      "mean": 0.5294117647058824,
+      "size": 17
+    },
+    "utility_telecom": {
+      "mean": 0.8431372549019608,
+      "size": 102
+    },
+    "advance_fee_refund": {
+      "mean": 0.8888888888888888,
+      "size": 27
+    },
+    "business_email": {
+      "mean": 0.8947368421052632,
+      "size": 19
+    },
+    "subscription": {
+      "mean": 0.9333333333333333,
+      "size": 15
+    },
+    "job_task": {
+      "mean": 0.9375,
+      "size": 32
+    },
+    "delivery": {
+      "mean": 0.9416666666666667,
+      "size": 120
+    },
+    "government_tax": {
+      "mean": 0.9444444444444444,
+      "size": 90
+    },
+    "bank_account": {
+      "mean": 0.944954128440367,
+      "size": 436
+    },
+    "prize_lottery": {
+      "mean": 0.963855421686747,
+      "size": 83
+    },
+    "login_alert": {
+      "mean": 0.9852941176470589,
+      "size": 136
+    },
+    "investment_crypto": {
+      "mean": 1.0,
+      "size": 17
+    }
+  },
+  "top_scam": [
+    "[email address]",
+    "[link]",
+    "please",
+    "pay",
+    "kindly",
+    "verify",
+    "due to",
+    "here",
+    "pending",
+    "unpaid",
+    "whatsapp",
+    "click"
+  ],
+  "top_safe": [
+    "never",
+    "ending [number]",
+    "tomorrow",
+    "com",
+    "the company",
+    "unsubscribe",
+    "you call",
+    "http",
+    "days",
+    "minutes",
+    "open the",
+    "number on"
+  ]
+}

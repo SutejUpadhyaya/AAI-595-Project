@@ -313,3 +313,109 @@ mark {
   border-radius: 3px;
   padding: 0 2px;
 }
+
+.examples {
+  flex-wrap: wrap;
+}
+
+.error {
+  color: #c62828;
+}
+
+.message-preview {
+  overflow-wrap: anywhere;
+}
+
+.model-panel {
+  margin-top: 24px;
+}
+
+.model-panel h2 {
+  font-size: 17px;
+  margin: 0 0 4px;
+}
+
+.model-note {
+  margin: 0 0 12px;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.word-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 48px;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.word-term {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.word-track {
+  position: relative;
+  height: 12px;
+  background: linear-gradient(#8a8984, #8a8984) center / 1px 100% no-repeat;
+}
+
+.word-bar {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+
+.word-bar.scam {
+  background: #eb6834;
+  border-radius: 0 4px 4px 0;
+}
+
+.word-bar.safe {
+  background: #2a78d6;
+  border-radius: 4px 0 0 4px;
+}
+
+.word-weight {
+  font-variant-numeric: tabular-nums;
+}
+
+.versus {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.versus div {
+  padding: 12px 14px;
+  border: 1px solid #8a898455;
+  border-radius: 10px;
+}
+
+.versus strong {
+  display: block;
+  font-size: 24px;
+}
+
+.versus span {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.why {
+  font-size: 17px;
+  margin: 20px 0 4px;
+}
+
+.summary {
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+
+.model-math {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 14px 0 0;
+}

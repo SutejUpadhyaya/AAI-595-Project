@@ -1,89 +1,237 @@
 # Scam Detector
 
-An AI-based scam and phishing message detector. Paste in a message (SMS, email, DM) and get back a risk score, a Low/Medium/High label, and a short list of reasons it looks suspicious.
+An AI-based scam and phishing message detector. Paste in a message (SMS, email, DM) and get a 0-100 risk score, a Low/Medium/High label, and a breakdown of why it got that score.
 
-This is a progress draft for an Applied Machine Learning class project. It is built to be small and demoable, not production ready.
+This is our final project for an Applied Machine Learning class. It is built to be small and demoable, not production ready.
+
+**Contents:** [Features](#features) | [Setup](#setup) | [Running it](#running-it) | [How to use it](#how-to-use-it) | [How it works](#how-it-works) | [Codebase](#codebase) | [API](#api) | [Results](#results) | [Retraining](#retraining-the-model-optional) | [Troubleshooting](#troubleshooting) | [Datasets](#datasets)
 
 ## Features
 
-- Paste a message, get a 0-100 risk score, a Low/Medium/High label, and the reasons behind it
-- Suspicious words get highlighted in the message (urgency language, money requests, password/code requests)
-- Basic link check: flags lookalike brand domains (like paypa1.com), raw IP address links, and URL shorteners
-- Chrome extension popup that does the same analysis on text you highlight on any page (placeholder for now, see Status below)
+- Risk score, label, and a plain-English reason for every message
+- Shows which words raised or lowered the score, and the math behind it
+- Flags fake brand links (like paypa1.com), raw IP address links, and URL shorteners
+- Highlights urgency, money, and password/code phrases in the message
+- Web page that also shows how our midterm model scored the same message
+- Chrome extension that checks text you highlight on a page
 
-## Status
+Everything runs on your own computer. Messages are not sent anywhere else or saved.
 
-Working right now: the notebook, the rules, the API, and the React web page.
+## Setup
 
-The Chrome extension is a placeholder for now, not part of this pass.
+You only do this once. You need:
 
-Not part of this draft on purpose (will come later): message history, a feedback button, screenshot/OCR support, a dedicated email dataset, and deployment.
+- **Python 3.11 or newer** (check with `python3 --version`)
+- **Node.js 20.19+ or 22.12+** (check with `node --version`)
+- **Google Chrome**, for the extension
 
-## How it works
-
-A Logistic Regression model, trained on the SMS Spam Collection dataset with TF-IDF features, gives a spam probability for the message. A small set of hand written rules checks for urgency language, money/prize language, requests for passwords or codes, and suspicious links. The final score is 70% the model's probability and 30% the rule based score, so the model carries most of the weight but the rules catch phishing patterns (like fake login links) that the SMS dataset does not have many examples of.
-
-## Repo structure
+**1. Get the code**
 
 ```
-README.md
-requirements.txt
-scam_detector.ipynb   # trains the model, run in Colab or locally
-model/                # trained_model.joblib and vectorizer.joblib (output of the notebook)
-app/
-  main.py              # FastAPI app, one endpoint: POST /analyze
-  rules.py             # word lists and the link checker
-frontend/              # React (Vite) page that calls the API
-extension/             # Chrome extension popup (placeholder for now)
+git clone https://github.com/SutejUpadhyaya/AAI-595-Project.git
+cd AAI-595-Project
 ```
 
-## Running it
+**2. Install the Python packages**
 
-You need Python 3.10+ and Node.js installed.
-
-### 1. Backend (API)
-
-From the repo root:
+Mac or Linux:
 
 ```
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/uvicorn app.main:app --reload --port 8000
 ```
 
-This loads `model/trained_model.joblib` and `model/vectorizer.joblib`, so it has to be run from the repo root (that is where it looks for the `model/` folder). Once it is running, `http://localhost:8000/docs` has a Swagger page you can use to try the API directly.
+Windows:
 
-The trained model is already committed in `model/`, so you do not need to run the notebook yourself to get the backend working. The notebook is there if you want to see how the model was trained or retrain it.
+```
+py -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+```
 
-### 2. Frontend (web page)
-
-In a second terminal:
+**3. Install the web page packages**
 
 ```
 cd frontend
 npm install
+cd ..
+```
+
+The trained model is already in `model/`, so you do not need to train anything.
+
+## Running it
+
+You need two terminals open at the same time, both starting in the repo root.
+
+**Terminal 1: backend**
+
+```
+.venv/bin/uvicorn app.main:app --reload --port 8000
+```
+
+On Windows: `.venv\Scripts\uvicorn app.main:app --reload --port 8000`
+
+Wait for "Application startup complete".
+
+**Terminal 2: web page**
+
+```
+cd frontend
 npm run dev
 ```
 
-Open `http://localhost:5173` in your browser. The backend needs to be running on port 8000 at the same time, since the page calls it directly.
+Open http://localhost:5173. Press Ctrl+C in each terminal to stop.
 
-### 3. Extension
+**Chrome extension** (load it once, the backend must be running to use it)
 
-Placeholder for now, not built out yet in this pass.
+1. Go to `chrome://extensions` and turn on **Developer mode** (top right).
+2. Click **Load unpacked** and pick the `extension/` folder.
+3. If you change the extension's code, click its reload icon on that page.
+
+## How to use it
+
+**Web page:** click one of the example buttons or paste a message, then click Analyze.
+
+**Extension:** highlight a message on a page, click the puzzle icon, open Scam Detector, then click Analyze. You can also paste text into it. It cannot read `chrome://` pages.
+
+Some messages to try:
+
+| message | expected |
+|---|---|
+| `E-ZPass: You have an unpaid toll of $6.99. Pay by Friday to avoid late fees: https://ezpass-pay.xyz` | 98, High |
+| `Hi mom, I broke my phone, this is my new number. Can you text me on whatsapp?` | 100, High |
+| `Your verification code is 482913. Never share this code with anyone.` | 0, Low |
+| `Hey, are we still on for dinner tomorrow at 7? Let me know if you need to reschedule.` | 2, Low |
+| `Can you please send me the notes?` | 81, High (wrong, a known false alarm) |
+
+The model learned from texts, emails and chats. Scores for other text, like news articles, do not mean much.
+
+## How it works
+
+```
+message -> clean up text -> TF-IDF -> Logistic Regression -> score
+        -> rules (phrases and links) -> reasons, and a minimum score for bad links
+```
+
+1. **Clean up.** Lowercase the message and replace links, emails, phone numbers, money and numbers with placeholders. The model learns "there is a link" instead of memorizing one scammer's domain.
+2. **TF-IDF.** Turn words and word pairs into numbers. Words that are rare across all messages count more.
+3. **Logistic Regression.** Each word has a learned weight. Add them up with a starting point, and the sigmoid function turns the total into a scam probability. That is the score.
+4. **Rules.** Word lists and a link checker add reasons. The model cannot see which domain a link goes to, so a fake-brand or raw IP link sets the score to at least 40.
+
+| score | label |
+|---|---|
+| 0-39 | Low |
+| 40-69 | Medium |
+| 70-100 | High |
+
+## Codebase
+
+```
+README.md
+requirements.txt         Python packages
+scam_detector.ipynb      midterm model
+final_model.ipynb        final model: all experiments and test results
+app/                     backend (Python, FastAPI)
+  main.py                loads the models, POST /analyze, explains the score
+  text.py                text cleanup, shared by training and the API
+  rules.py               phrase lists, link checker, score labels
+model/
+  final_model.joblib     final vectorizer + Logistic Regression
+  trained_model.joblib   midterm model, kept for the side by side comparison
+  vectorizer.joblib      midterm vectorizer
+frontend/                web page (React, Vite)
+  src/App.jsx            the whole page
+  src/App.css            styles
+extension/               Chrome extension (plain HTML, CSS, JS)
+  manifest.json          name and permissions
+  popup.html             popup layout
+  popup.js               reads highlighted text, calls the API, shows the result
+  popup.css              styles
+docs/
+  figures/               charts from final_model.ipynb
+  results.json           every number from final_model.ipynb
+```
+
+Where to make common changes:
+
+- **Add a suspicious phrase or brand:** the lists at the top of `app/rules.py`
+- **Change the Low/Medium/High cutoffs:** `score_message` in `app/rules.py`
+- **Change the "why this score" sentence:** `summarize` in `app/main.py`
+- **Change the example buttons:** the top of `frontend/src/App.jsx`
+- **Change the text cleanup:** `app/text.py`, then retrain, because the model has to see the same cleanup it was trained on
+
+`final_model.ipynb` goes in this order: the midterm model on modern scams, the effect of training data, Logistic Regression from scratch, five models compared, feature tests, rules vs. no rules, final test results, and mistakes.
+
+## API
+
+One endpoint. With the backend running, you can try it in the browser at http://localhost:8000/docs.
+
+```
+curl http://localhost:8000/analyze -H "Content-Type: application/json" \
+  -d '{"message": "Your parcel is on hold. Pay here: http://paypa1.com"}'
+```
+
+| field | meaning |
+|---|---|
+| `score`, `label` | 0-100 and Low/Medium/High |
+| `summary` | why it got this score, in plain English |
+| `reasons` | what the rules found |
+| `flagged_words`, `urls` | phrases to highlight, and links found |
+| `model_probability` | final model's scam probability (0-1) |
+| `midterm_probability` | midterm model's spam probability (0-1) |
+| `baseline`, `scam_total`, `safe_total` | the three numbers that add up to the model's total |
+| `top_words` | up to 4 words that raised the score most, then up to 4 that lowered it |
+
+Messages can be 1 to 20,000 characters.
+
+## Results
+
+Test set, scam vs. not scam at threshold 0.5. "Safe flagged" is the false alarm rate on normal messages.
+
+| model | test set | scams caught | safe flagged | F1 |
+|---|---|---|---|---|
+| midterm | real messages | 36% | 8.4% | 0.47 |
+| **final** | real messages | **93%** | **3.9%** | **0.94** |
+| midterm | modern (AI-written) | 35% | 27.2% | 0.35 |
+| **final** | modern (AI-written) | **96%** | **4.2%** | **0.94** |
+
+The midterm model was trained to find SMS spam, not scams, so compare "scams caught" and "safe flagged" rather than F1. Its 0.919 F1 was on its own 2000s SMS data.
+
+What we found:
+
+- **Data mattered more than the algorithm.** Logistic Regression, a linear SVM and a small neural net were within about 0.01 F1 of each other. We kept Logistic Regression because it can explain every score exactly.
+- **Real data alone was a trap.** The public safe messages are old and the scams are new, so a model trained only on them flagged 66% of modern legitimate messages (dev set). Adding modern safe examples cut that to 4%.
+- **Our midterm blend of 70% model and 30% rules did not help**, so the model now sets the score.
+
+Known problems:
+
+- Short polite requests get false alarms ("Can you please send me the notes?").
+- Romance and "wrong number" scams are often missed (9 of 17 caught).
+- The modern test set was written by AI models, so treat those numbers as optimistic.
+- In the real test set, safe messages are older than scams, so part of that score may come from writing style.
+- English only.
 
 ## Retraining the model (optional)
 
-Open `scam_detector.ipynb` in Google Colab (or run it locally with `pandas`, `scikit-learn`, and `joblib` installed) and run all cells top to bottom. It downloads the SMS Spam Collection dataset, trains a TF-IDF + Logistic Regression model, prints accuracy/precision/recall/F1 and a confusion matrix, and saves `model/trained_model.joblib` and `model/vectorizer.joblib`. If you run it in Colab, download those two files afterward and put them in the local `model/` folder.
+From the repo root. It takes about 2 minutes, downloads about 15 MB of data, and replaces `model/final_model.joblib` and the files in `docs/`.
 
-Current metrics on the held out test set:
+```
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace final_model.ipynb
+```
 
-| metric | value |
+On Windows, use `.venv\Scripts\jupyter` instead. Restart the backend afterward so it loads the new model.
+
+## Troubleshooting
+
+| problem | fix |
 |---|---|
-| accuracy | 0.978 |
-| precision | 0.925 |
-| recall | 0.913 |
-| F1 | 0.919 |
+| "Could not analyze the message" | The backend is not running. Start terminal 1, then try again. |
+| `No module named 'app'` | Run the backend from the repo root, not from inside `app/`. |
+| `No matching distribution found for scikit-learn==1.9.1` | Your Python is older than 3.11. Install a newer one, delete `.venv`, and redo step 2 of Setup. |
+| `Address already in use` | Another copy is already running. Close it. The page and extension expect the backend on port 8000. |
+| The extension box is empty | Highlight the text before opening the popup, or paste it in. Some pages block reading highlighted text. |
+| The extension looks out of date | Click its reload icon in `chrome://extensions`. |
 
-## Dataset
+## Datasets
 
-SMS Spam Collection dataset (Almeida, Hidalgo, Yamakami). Loaded in the notebook from a public GitHub mirror so there is no file to download by hand.
+- **Final model:** [Scam Shield](https://huggingface.co/datasets/rasheq/scam-shield-sms) (CC BY 4.0), pinned to one version. It combines smishing reports from Agarwal et al. (IMC 2025) and Nahapetyan et al. (IEEE S&P 2024), the Mishra & Soni SMS phishing dataset, the Nazario phishing corpus, Enron-Spam (Metsis et al. 2006), and messages written by AI models.
+- **Midterm model:** SMS Spam Collection (Almeida, Hidalgo, Yamakami).

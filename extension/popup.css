@@ -124,6 +124,7 @@ button#analyzeBtn:disabled {
   border-radius: 8px;
   font-size: 13px;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .error {
@@ -135,4 +136,66 @@ mark {
   background: #ffe066;
   border-radius: 3px;
   padding: 0 2px;
+}
+
+h2 {
+  font-size: 14px;
+  margin: 14px 0 4px;
+}
+
+h3 {
+  font-size: 12px;
+  margin: 12px 0 4px;
+}
+
+.summary {
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0 0 8px;
+}
+
+.word-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.word-track {
+  height: 8px;
+}
+
+.word-bar {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+}
+
+.word-bar.scam {
+  background: #eb6834;
+}
+
+.word-bar.safe {
+  background: #2a78d6;
+}
+
+.word-weight {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.math-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+}
+
+.math-total {
+  border-top: 1px solid #dadce6;
+  font-weight: 600;
 }

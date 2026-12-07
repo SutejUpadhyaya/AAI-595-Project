@@ -3,3 +3,9 @@ uvicorn
 scikit-learn==1.9.1
 joblib
 pydantic
+
+# only needed to run the notebooks
+pandas
+matplotlib
+ipykernel
+nbconvert
