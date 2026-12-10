@@ -4,7 +4,29 @@ An AI-based scam and phishing message detector. Paste in a message (SMS, email, 
 
 This is our final project for an Applied Machine Learning class. It is built to be small and demoable, not production ready.
 
-**Contents:** [Features](#features) | [Setup](#setup) | [Running it](#running-it) | [How to use it](#how-to-use-it) | [How it works](#how-it-works) | [Codebase](#codebase) | [API](#api) | [Results](#results) | [Retraining](#retraining-the-model-optional) | [Troubleshooting](#troubleshooting) | [Datasets](#datasets)
+**Contents:** [Quick start](#quick-start) | [Features](#features) | [Setup](#setup) | [Running it](#running-it) | [How to use it](#how-to-use-it) | [How it works](#how-it-works) | [Codebase](#codebase) | [API](#api) | [Results](#results) | [Retraining](#retraining-the-model-optional) | [Troubleshooting](#troubleshooting) | [Datasets](#datasets)
+
+## Quick start
+
+On a Mac or Linux, with Python 3.11+, Node.js and Chrome installed, copy these lines into a terminal:
+
+```
+git clone https://github.com/SutejUpadhyaya/AAI-595-Project.git
+cd AAI-595-Project
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+(cd frontend && npm install)
+.venv/bin/uvicorn app.main:app --port 8000
+```
+
+Leave that terminal open. In a **second terminal**, from the same `AAI-595-Project` folder:
+
+```
+cd frontend
+npm run dev
+```
+
+Then open http://localhost:5173, click **Fake toll**, and click **Analyze**. To add the Chrome extension, see [Chrome extension setup](#chrome-extension-setup). Windows commands and more detail are in [Setup](#setup) and [Running it](#running-it).
 
 ## Features
 
@@ -81,11 +103,23 @@ npm run dev
 
 Open http://localhost:5173. Press Ctrl+C in each terminal to stop.
 
-**Chrome extension** (load it once, the backend must be running to use it)
+### Chrome extension setup
 
-1. Go to `chrome://extensions` and turn on **Developer mode** (top right).
-2. Click **Load unpacked** and pick the `extension/` folder.
-3. If you change the extension's code, click its reload icon on that page.
+You only load it once. It is not in the Chrome Web Store, so you load it from the folder in this repo.
+
+1. Open Chrome and type `chrome://extensions` in the address bar.
+2. Turn on **Developer mode** with the switch in the top right corner.
+3. Click **Load unpacked** (top left).
+4. Pick the `extension` folder inside `AAI-595-Project`, the folder that contains `manifest.json`, and click **Select**.
+5. **Scam Detector** now shows in the list. Click the puzzle piece icon to the right of the address bar, then the pin next to Scam Detector, so its icon stays in the toolbar.
+
+To use it, the backend (terminal 1) must be running:
+
+1. Go to any web page and highlight a message with your mouse.
+2. Click the Scam Detector icon. The highlighted text is already in the box.
+3. Click **Analyze**.
+
+If you change the extension's code, click its reload icon on `chrome://extensions`.
 
 ## How to use it
 
