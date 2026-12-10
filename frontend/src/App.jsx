@@ -100,7 +100,6 @@ function App() {
   const [analyzed, setAnalyzed] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
-  const [loggedIn, setLoggedIn] = useState(false)
 
   async function handleAnalyze() {
     setLoading(true)
@@ -128,19 +127,6 @@ function App() {
           <div className="brand-mark" />
           <span className="brand-name">Scam Detector</span>
         </div>
-        {loggedIn ? (
-          <div className="account">
-            <span className="avatar">D</span>
-            <span>demo user</span>
-            <button className="link-button" onClick={() => setLoggedIn(false)}>
-              Log out
-            </button>
-          </div>
-        ) : (
-          <button className="link-button" onClick={() => setLoggedIn(true)}>
-            Log in
-          </button>
-        )}
       </header>
 
       <main className="content">
